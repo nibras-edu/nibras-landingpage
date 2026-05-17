@@ -1,5 +1,5 @@
 import './globals.css';
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Cairo } from 'next/font/google';
 
 const cairo = Cairo({
@@ -11,6 +11,9 @@ const cairo = Cairo({
 export const metadata: Metadata = {
   title: 'نبراس | منصة تعليمية للغة العربية',
   description: 'منصة نبراس التعليمية الرقمية - مؤسسة يوني',
+};
+
+export const viewport: Viewport = {
   themeColor: '#99151f',
 };
 

@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { saveVolunteerSignup } from '@/utils/saveSignup';
 
 interface FormData {
     name: string;
@@ -39,6 +38,7 @@ export default function VolunteerForm({ theme = 'light' }: VolunteerFormProps) {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isSubmitted, setIsSubmitted] = useState(false);
     const [errors, setErrors] = useState<Partial<FormData>>({});
+    const [submitError, setSubmitError] = useState('');
 
     const validateForm = (): boolean => {
         const newErrors: Partial<FormData> = {};
@@ -67,19 +67,24 @@ export default function VolunteerForm({ theme = 'light' }: VolunteerFormProps) {
         if (!validateForm()) return;
 
         setIsSubmitting(true);
+        setSubmitError('');
 
-        // Simulate API call delay
-        await new Promise(resolve => setTimeout(resolve, 1000));
+        try {
+            const res = await fetch('/api/volunteer', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(formData),
+            });
 
-        // Save to localStorage
-        saveVolunteerSignup({
-            ...formData,
-            expertise: [formData.expertise],
-        });
+            if (!res.ok) throw new Error('Server error');
 
-        setIsSubmitting(false);
-        setIsSubmitted(true);
-        setFormData(initialFormData);
+            setIsSubmitted(true);
+            setFormData(initialFormData);
+        } catch {
+            setSubmitError('حدث خطأ أثناء الإرسال، يرجى المحاولة مجددًا');
+        } finally {
+            setIsSubmitting(false);
+        }
     };
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -248,6 +253,10 @@ export default function VolunteerForm({ theme = 'light' }: VolunteerFormProps) {
                         'تأكيد الانضمام'
                     )}
                 </button>
+
+                {submitError && (
+                    <p className="mt-3 text-sm text-red-400 text-center">{submitError}</p>
+                )}
             </form>
         </div>
     );

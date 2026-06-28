@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import Script from 'next/script';
@@ -77,32 +77,18 @@ const yemenVisuals = {
 const heroFallbackImage =
   'https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=1400&q=80';
 
-import VolunteerForm from '@/components/VolunteerForm';
-
 export default function LandingPage() {
   const revealRef = useScrollReveal();
   const [heroImageSrc, setHeroImageSrc] = useState(yemenVisuals.hero);
-  const [email, setEmail] = useState('');
-  const [waitlistSubmitted, setWaitlistSubmitted] = useState(false);
-  const [emailError, setEmailError] = useState('');
+  const [isScrolled, setIsScrolled] = useState(false);
 
-  const handleWaitlist = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setEmailError('يرجى إدخال بريد إلكتروني صحيح');
-      return;
-    }
-    const list = JSON.parse(localStorage.getItem('nabras_waitlist') || '[]');
-    list.push({ email, timestamp: Date.now() });
-    localStorage.setItem('nabras_waitlist', JSON.stringify(list));
-    setWaitlistSubmitted(true);
-    setEmail('');
-    setEmailError('');
-  };
-
-  const scrollToWaitlist = () => {
-    document.getElementById('waitlist')?.scrollIntoView({ behavior: 'smooth' });
-  };
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const scrollToStory = () => {
     document.getElementById('story')?.scrollIntoView({ behavior: 'smooth' });
@@ -113,12 +99,13 @@ export default function LandingPage() {
       <style>{`
         [data-reveal] {
           opacity: 0;
-          transform: translateY(2rem);
-          transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+          transform: translateY(40px);
+          transition: all 0.7s cubic-bezier(0.0, 0, 0.2, 1);
+          will-change: transform, opacity;
         }
         [data-reveal].revealed {
           opacity: 1;
-          transform: translateY(0);
+          transform: translateY(0) scale(1);
         }
         .geo-pattern-dark {
           background-image: url("data:image/svg+xml,%3Csvg width='70' height='70' viewBox='0 0 70 70' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M35 5L60 17.5V42.5L35 55L10 42.5V17.5L35 5z' fill='none' stroke='%23ffffff' stroke-width='0.6' opacity='0.08'/%3E%3C/svg%3E");
@@ -165,6 +152,71 @@ export default function LandingPage() {
         .pulse-gold { animation: goldPulse 2s ease-in-out infinite; }
       `}</style>
 
+      {/* ===== STICKY HEADER ===== */}
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b ${isScrolled
+            ? 'bg-white/95 backdrop-blur-md border-gray-200 shadow-sm py-2'
+            : 'bg-transparent border-transparent py-4 md:py-6'
+          }`}
+      >
+        <div className="container mx-auto px-4 flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <a
+              href="https://docs.google.com/forms/d/e/1FAIpQLSeFxTNXG0038lkivA6kyLV7Uhz7X0d6kDuxb7Vj3oMnecS6lw/viewform"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`font-bold px-5 py-2 md:px-6 md:py-2.5 rounded-xl text-sm md:text-base transition-all shadow-md ${isScrolled
+                  ? 'bg-[#99151f] text-white hover:bg-[#7f1d1d]'
+                  : 'bg-white text-[#99151f] hover:bg-gray-100'
+                }`}
+            >
+              انضم كمتطوع
+            </a>
+
+            <div className="flex gap-2 md:gap-3">
+              {[
+                { platform: 'facebook', url: 'https://www.facebook.com/people/Nibras-E-learning/pfbid02niQ6wAxeC5pAWCGov4tLurb4EPyC6vXuREyDgkkyavFW7QvfjNoQZ6d8ew5pJzzvl/?__tn__=-UC*F' },
+                { platform: 'instagram', url: 'https://www.instagram.com/nibras.e.learning' },
+                { platform: 'linkedin', url: 'https://www.linkedin.com/company/nibras-e-learning-platform/' },
+              ].map(({ platform, url }) => (
+                <a
+                  key={platform}
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`w-8 h-8 md:w-9 md:h-9 rounded-full flex items-center justify-center transition-colors ${isScrolled
+                      ? 'bg-gray-100 text-gray-600 hover:bg-[#bf8d34] hover:text-white'
+                      : 'bg-white/20 text-white hover:bg-white/30'
+                    }`}
+                  aria-label={platform}
+                >
+                  {platform === 'linkedin' && (
+                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" /></svg>
+                  )}
+                  {platform === 'facebook' && (
+                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" /></svg>
+                  )}
+                  {platform === 'instagram' && (
+                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" /></svg>
+                  )}
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <Link href="https://nabras-v1.vercel.app/" className="inline-block">
+            <Image
+              src="/logos/NABRAS-v2-new.png"
+              alt="نبراس"
+              width={120}
+              height={50}
+              className={`h-8 md:h-10 w-auto object-contain transition-all duration-300 ${isScrolled ? 'drop-shadow-sm' : 'brightness-0 invert'
+                }`}
+            />
+          </Link>
+        </div>
+      </header>
+
       {/* ===== HERO SECTION ===== */}
       <section className="relative min-h-screen overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-[#4e0c12] via-[#99151f] to-[#7f1d1d]" />
@@ -172,12 +224,10 @@ export default function LandingPage() {
         <div className="absolute top-10 left-[-8%] h-80 w-80 rounded-full bg-[#bf8d34]/20 blur-[120px]" />
         <div className="absolute bottom-16 right-[-10%] h-96 w-96 rounded-full bg-[#99151f]/35 blur-[130px]" />
 
-        <div className="relative z-10 container mx-auto max-w-[1400px] px-4 md:px-6 pt-12 pb-20 md:pt-16 md:pb-24 lg:pt-20 lg:pb-28">
+        <div className="relative z-10 container mx-auto max-w-[1400px] px-4 md:px-6 pt-24 pb-20 md:pt-24 md:pb-24 lg:pt-20 lg:pb-28">
           <div className="grid grid-cols-1 lg:grid-cols-[0.95fr_1.05fr] items-center gap-10 lg:gap-14 min-h-[75vh]">
             <div data-reveal className="order-2 lg:order-1 text-center lg:text-right">
-              <div className="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm md:text-base text-white/90 mb-5 lg:mb-6">
-                مبادرة تعليمية من مشروع يوني
-              </div>
+
 
               <div className="mb-6 flex justify-center lg:justify-start">
                 <Image
@@ -190,7 +240,7 @@ export default function LandingPage() {
                 />
               </div>
 
-              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[5rem] font-black leading-[1.08] text-white mb-6">
+              <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-[5rem] font-black leading-[1.08] text-white mb-4 sm:mb-6">
                 كل طالب.
                 <br />
                 كل قرية.
@@ -198,17 +248,19 @@ export default function LandingPage() {
                 <span className="text-[#bf8d34]">كل قصة تستحق التعلم.</span>
               </h1>
 
-              <p className="text-lg md:text-xl lg:text-2xl text-white leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-10">
+              <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-white leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8 sm:mb-10">
                 نبراس ليست منصة عابرة، بل نواة نظام تعليمي رقمي يُعيد الحق في التعلم لكل طالب يمني رغم الحرب وضعف البنية التحتية.
               </p>
 
               <div className="flex flex-wrap justify-center lg:justify-start gap-4 mb-10">
-                <button
-                  onClick={scrollToWaitlist}
-                  className="bg-white text-[#99151f] font-bold px-8 py-4 rounded-xl text-lg hover:bg-gray-100 transition-all shadow-xl hover:scale-105"
+                <a
+                  href="https://docs.google.com/forms/d/e/1FAIpQLSeFxTNXG0038lkivA6kyLV7Uhz7X0d6kDuxb7Vj3oMnecS6lw/viewform"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-white text-[#99151f] font-bold px-8 py-4 rounded-xl text-lg hover:bg-gray-100 transition-all shadow-xl hover:scale-105 inline-block text-center"
                 >
-                  انضم لقائمة الانتظار
-                </button>
+                  انضم كمتطوع
+                </a>
                 <button
                   onClick={scrollToStory}
                   className="border-2 border-[#bf8d34] text-[#bf8d34] font-bold px-8 py-4 rounded-xl text-lg hover:bg-[#bf8d34]/10 transition-all"
@@ -252,6 +304,26 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* ===== PARTNERS SECTION ===== */}
+      <section className="py-16 md:py-20 bg-[#f7f3ed] border-y border-[#99151f]/10">
+        <div className="container mx-auto px-4">
+          <div className="flex flex-col lg:flex-row items-center justify-center gap-10 md:gap-16" data-reveal>
+            <div className="text-center lg:text-right shrink-0">
+              <h3 className="text-3xl md:text-5xl font-black text-[#99151f]">بالتعاون مع</h3>
+              <p className="text-gray-600 mt-3 text-xl md:text-2xl font-bold">اتحادات الطلاب اليمنيين</p>
+            </div>
+
+            <div className="w-px h-24 hidden lg:block bg-[#99151f]/20"></div>
+
+            <div className="flex flex-wrap justify-center items-center gap-10 md:gap-20">
+              <Image src="/images/yemeni-germany.png" alt="اتحاد الطلاب اليمنيين في ألمانيا" width={220} height={220} className="h-28 md:h-36 w-auto object-contain hover:scale-110 transition-transform duration-500 drop-shadow-md" />
+              <Image src="/images/yemeni-turkey.png" alt="اتحاد الطلاب اليمنيين في تركيا" width={220} height={220} className="h-28 md:h-36 w-auto object-contain hover:scale-110 transition-transform duration-500 drop-shadow-md" />
+              <Image src="/images/yemeni-iraq.png" alt="اتحاد الطلاب اليمنيين في العراق" width={220} height={220} className="h-28 md:h-36 w-auto object-contain hover:scale-110 transition-transform duration-500 drop-shadow-md" />
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ===== MARQUEE STATS ===== */}
       <section className="bg-[#f7f3ed] border-y border-[#99151f]/10 py-5">
         <div className="marquee-wrap" dir="ltr">
@@ -281,7 +353,7 @@ export default function LandingPage() {
             <div data-reveal className="flex flex-col justify-center h-full lg:pl-10">
               {realityStats.map((stat, idx) => (
                 <div key={stat.label} className={`flex flex-row items-center justify-start gap-8 md:gap-12 pb-8 md:pb-10 ${idx !== realityStats.length - 1 ? 'border-b border-[#99151f]/10 mb-8 md:mb-10' : ''}`}>
-                  <div className="text-6xl md:text-[5.5rem] lg:text-[6.5rem] font-black text-[#99151f] font-mono tracking-tighter leading-none shrink-0" dir="ltr">
+                  <div className="text-6xl md:text-[5.5rem] lg:text-[6.5rem] font-black text-[#99151f] font-mono tracking-tighter leading-none shrink-0" >
                     {stat.value}
                   </div>
                   <div className="flex flex-col items-start text-left shrink">
@@ -481,12 +553,23 @@ export default function LandingPage() {
       </section>
 
       {/* ===== EPISODE 6 ===== */}
-      <section className="py-20 md:py-28 bg-[#1a1a1a] text-white overflow-hidden">
+      <section id="volunteer" className="py-20 md:py-28 bg-[#1a1a1a] text-white overflow-hidden">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-8 items-center max-w-6xl mx-auto">
             <div data-reveal className="order-2 lg:order-2">
-              <div className="max-w-md w-full mx-auto lg:mx-0 lg:ml-auto">
-                <VolunteerForm theme="dark" />
+              <div className="w-full mx-auto lg:mx-0 lg:ml-auto bg-white/5 border border-white/10 rounded-3xl p-8 md:p-10 text-center backdrop-blur-sm shadow-2xl">
+                <h4 className="text-2xl md:text-3xl font-black text-white mb-4">انضم إلى فريق المتطوعين</h4>
+                <p className="text-white/70 mb-8 leading-relaxed text-lg">
+                  نحن نبحث دائماً عن شغوفين بالتعليم لمساعدتنا في بناء مستقبل أفضل للطلاب في اليمن.
+                </p>
+                <a
+                  href="https://docs.google.com/forms/d/e/1FAIpQLSeFxTNXG0038lkivA6kyLV7Uhz7X0d6kDuxb7Vj3oMnecS6lw/viewform"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block bg-[#bf8d34] text-white font-bold px-8 py-4 rounded-xl text-lg hover:bg-[#a67a2d] transition-all w-full"
+                >
+                  سجل كمتطوع الآن
+                </a>
               </div>
             </div>
 
@@ -495,11 +578,10 @@ export default function LandingPage() {
               <h3 className="text-3xl md:text-5xl lg:text-6xl font-black mb-10 flex flex-col gap-5">
                 <div>
                   <span className="ml-3 inline-block">صُنع</span>
-                  <span className="inline-block">بيوني.</span>
+                  <span className="inline-block text-[#bf8d34]">بشغف.</span>
                 </div>
-                <div className="text-[#bf8d34]">مدفوع</div>
-                {/* بالمتطوعين */}
-                <div className="text-[#bf8d34]">بالمتطوعين.</div>
+                <div>مدفوع</div>
+                <div>بالمتطوعين.</div>
               </h3>
               <p className="text-white/80 text-lg leading-[1.8] mb-8">
                 تعتمد نبراس على كوادر تطوعية من معلمين، كتاب محتوى، مصممين ومبرمجين؛ لتقديم تعليم عالي الجودة لكل طالب يمني.
@@ -512,67 +594,18 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* ===== WAITLIST SECTION ===== */}
-      <section id="waitlist" className="py-20 md:py-28 bg-gradient-to-b from-[#f7f3ed] to-[#f3ece3]">
-        <div className="container mx-auto px-4">
-          <div className="max-w-2xl mx-auto text-center" data-reveal>
-            <h2 className="text-3xl md:text-5xl font-black text-gray-900 mb-4">
-              كن جزءا من <span className="text-[#99151f]">الانطلاقة</span>
-            </h2>
-            <p className="text-lg text-gray-600 mb-10">سجّل بريدك وسنبلغك عند إطلاق نبراس رسميا.</p>
-
-            {waitlistSubmitted ? (
-              <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-10">
-                <div className="w-20 h-20 mx-auto bg-emerald-500 rounded-full flex items-center justify-center mb-6">
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-10 w-10 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                </div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-2">شكرا لتسجيلك!</h3>
-                <p className="text-gray-600">تم حفظ بريدك وسنتواصل معك فور الإطلاق.</p>
-              </div>
-            ) : (
-              <form onSubmit={handleWaitlist} className="relative max-w-xl mx-auto">
-                <div className="flex flex-col sm:flex-row gap-3">
-                  <div className="flex-1 relative">
-                    <input
-                      type="email"
-                      value={email}
-                      onChange={(e) => {
-                        setEmail(e.target.value);
-                        setEmailError('');
-                      }}
-                      placeholder="أدخل بريدك الإلكتروني"
-                      dir="ltr"
-                      className={`w-full px-5 py-4 rounded-xl border-2 ${emailError ? 'border-red-400' : 'border-gray-200'} focus:border-[#bf8d34] focus:ring-2 focus:ring-[#bf8d34]/20 outline-none transition-all text-right text-lg`}
-                    />
-                    {emailError && <p className="text-red-500 text-sm mt-1 text-right">{emailError}</p>}
-                  </div>
-                  <button type="submit" className="bg-[#bf8d34] text-white font-bold px-8 py-4 rounded-xl text-lg hover:bg-[#a67a2d] transition-all pulse-gold whitespace-nowrap">
-                    أبلغني عند الإطلاق
-                  </button>
-                </div>
-              </form>
-            )}
-          </div>
-        </div>
-      </section>
-
       {/* ===== FOOTER ===== */}
-      <footer className="relative py-12 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#4e0c12] via-[#99151f] to-[#7f1d1d]" />
-        <div className="absolute inset-0 geo-pattern-dark" />
-        <div className="absolute top-10 left-[-8%] h-80 w-80 rounded-full bg-[#bf8d34]/20 blur-[120px]" />
-        <div className="absolute bottom-16 right-[-10%] h-96 w-96 rounded-full bg-[#99151f]/35 blur-[130px]" />
+      <footer className="relative py-12 bg-[#faf9f7] border-t border-gray-200">
+        <div className="absolute inset-0 geo-pattern-light opacity-30" />
 
         <div className="container mx-auto px-4 relative z-10">
           <div className="flex flex-col md:flex-row items-center justify-between gap-8">
             <div className="text-center md:text-right">
               <Link href="https://nabras-v1.vercel.app/" className="inline-block mb-2">
                 <Image src="/logos/NABRAS-v2-new.png" alt="نبراس" width={120} height={50}
-                  className="brightness-0 invert" />
+                  className="h-10 w-auto object-contain drop-shadow-sm" />
               </Link>
-              <p className="text-white/80 text-sm">منصة تعليمية رقمية من يوني</p>
+              <p className="text-gray-500 text-sm">منصة تعليمية رقمية</p>
             </div>
 
             <div className="flex gap-4">
@@ -586,7 +619,7 @@ export default function LandingPage() {
                   href={url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center text-white/80 hover:text-white transition-colors"
+                  className="w-10 h-10 bg-gray-200 hover:bg-[#bf8d34] rounded-full flex items-center justify-center text-gray-500 hover:text-white transition-colors"
                   aria-label={platform}
                 >
                   {platform === 'linkedin' && (
@@ -603,8 +636,25 @@ export default function LandingPage() {
             </div>
 
             <div className="text-center md:text-left">
-              <p className="text-white/60 text-sm">Powered by YUNI - Yemeni United Network for Impact</p>
-              <p className="text-white/40 text-xs mt-1">© {new Date().getFullYear()} نبراس - جميع الحقوق محفوظة</p>
+              <div className="flex flex-col gap-2 mb-3">
+                <span className="text-gray-500 text-sm font-bold border-b border-gray-200 pb-2 mb-1 inline-block">شركاء النجاح:</span>
+
+                <div className="flex items-center justify-center md:justify-end gap-3 text-gray-700 text-sm">
+                  <span className="font-medium">اتحاد الطلاب اليمنيين في ألمانيا</span>
+                  <Image src="/images/yemeni-germany.png" alt="اتحاد الطلاب اليمنيين في ألمانيا" width={36} height={36} className="object-contain" />
+                </div>
+
+                <div className="flex items-center justify-center md:justify-end gap-3 text-gray-700 text-sm">
+                  <span className="font-medium">اتحاد الطلاب اليمنيين في تركيا</span>
+                  <Image src="/images/yemeni-turkey.png" alt="اتحاد الطلاب اليمنيين في تركيا" width={36} height={36} className="object-contain" />
+                </div>
+
+                <div className="flex items-center justify-center md:justify-end gap-3 text-gray-700 text-sm">
+                  <span className="font-medium">اتحاد الطلاب اليمنيين في العراق</span>
+                  <Image src="/images/yemeni-iraq.png" alt="اتحاد الطلاب اليمنيين في العراق" width={36} height={36} className="object-contain" />
+                </div>
+              </div>
+              <p className="text-gray-400 text-xs mt-3">© {new Date().getFullYear()} نبراس - جميع الحقوق محفوظة</p>
             </div>
           </div>
         </div>

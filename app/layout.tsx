@@ -10,7 +10,7 @@ const cairo = Cairo({
 
 export const metadata: Metadata = {
   title: 'نبراس | منصة تعليمية للغة العربية',
-  description: 'منصة نبراس التعليمية الرقمية - مؤسسة يوني',
+  description: 'منصة نبراس التعليمية الرقمية',
 };
 
 export const viewport: Viewport = {

@@ -155,19 +155,19 @@ export default function LandingPage() {
       {/* ===== STICKY HEADER ===== */}
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b ${isScrolled
-            ? 'bg-white/95 backdrop-blur-md border-gray-200 shadow-sm py-2'
-            : 'bg-transparent border-transparent py-4 md:py-6'
+          ? 'bg-white/95 backdrop-blur-md border-gray-200 shadow-sm py-2'
+          : 'bg-transparent border-transparent py-4 md:py-6'
           }`}
       >
         <div className="container mx-auto px-4 flex items-center justify-between">
           <div className="flex items-center gap-4">
             <a
-              href="https://docs.google.com/forms/d/e/1FAIpQLSeFxTNXG0038lkivA6kyLV7Uhz7X0d6kDuxb7Vj3oMnecS6lw/viewform"
+              href="https://docs.google.com/forms/d/e/1FAIpQLSc_hqhavjKMTNYh1mhCUHH952KCtobm9MpwCvsEEdNmScT3mA/viewform"
               target="_blank"
               rel="noopener noreferrer"
               className={`font-bold px-5 py-2 md:px-6 md:py-2.5 rounded-xl text-sm md:text-base transition-all shadow-md ${isScrolled
-                  ? 'bg-[#99151f] text-white hover:bg-[#7f1d1d]'
-                  : 'bg-white text-[#99151f] hover:bg-gray-100'
+                ? 'bg-[#99151f] text-white hover:bg-[#7f1d1d]'
+                : 'bg-white text-[#99151f] hover:bg-gray-100'
                 }`}
             >
               انضم كمتطوع
@@ -185,8 +185,8 @@ export default function LandingPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`w-8 h-8 md:w-9 md:h-9 rounded-full flex items-center justify-center transition-colors ${isScrolled
-                      ? 'bg-gray-100 text-gray-600 hover:bg-[#bf8d34] hover:text-white'
-                      : 'bg-white/20 text-white hover:bg-white/30'
+                    ? 'bg-gray-100 text-gray-600 hover:bg-[#bf8d34] hover:text-white'
+                    : 'bg-white/20 text-white hover:bg-white/30'
                     }`}
                   aria-label={platform}
                 >
@@ -254,7 +254,7 @@ export default function LandingPage() {
 
               <div className="flex flex-wrap justify-center lg:justify-start gap-4 mb-10">
                 <a
-                  href="https://docs.google.com/forms/d/e/1FAIpQLSeFxTNXG0038lkivA6kyLV7Uhz7X0d6kDuxb7Vj3oMnecS6lw/viewform"
+                  href="https://docs.google.com/forms/d/e/1FAIpQLSc_hqhavjKMTNYh1mhCUHH952KCtobm9MpwCvsEEdNmScT3mA/viewform"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="bg-white text-[#99151f] font-bold px-8 py-4 rounded-xl text-lg hover:bg-gray-100 transition-all shadow-xl hover:scale-105 inline-block text-center"
@@ -563,7 +563,7 @@ export default function LandingPage() {
                   نحن نبحث دائماً عن شغوفين بالتعليم لمساعدتنا في بناء مستقبل أفضل للطلاب في اليمن.
                 </p>
                 <a
-                  href="https://docs.google.com/forms/d/e/1FAIpQLSeFxTNXG0038lkivA6kyLV7Uhz7X0d6kDuxb7Vj3oMnecS6lw/viewform"
+                  href="https://docs.google.com/forms/d/e/1FAIpQLSc_hqhavjKMTNYh1mhCUHH952KCtobm9MpwCvsEEdNmScT3mA/viewform"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-block bg-[#bf8d34] text-white font-bold px-8 py-4 rounded-xl text-lg hover:bg-[#a67a2d] transition-all w-full"

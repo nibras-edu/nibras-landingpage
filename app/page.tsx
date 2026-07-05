@@ -175,9 +175,9 @@ export default function LandingPage() {
 
             <div className="flex gap-2 md:gap-3">
               {[
-                { platform: 'facebook', url: 'https://www.facebook.com/people/Nibras-E-learning/pfbid02niQ6wAxeC5pAWCGov4tLurb4EPyC6vXuREyDgkkyavFW7QvfjNoQZ6d8ew5pJzzvl/?__tn__=-UC*F' },
+                { platform: 'facebook', url: 'https://www.facebook.com/people/Nibras-e-learning-platform/61591262143185/' },
                 { platform: 'instagram', url: 'https://www.instagram.com/nibras.e.learning' },
-                { platform: 'linkedin', url: 'https://www.linkedin.com/company/nibras-e-learning-platform/' },
+                { platform: 'linkedin', url: 'https://www.linkedin.com/company/nibras-e-learning/' },
               ].map(({ platform, url }) => (
                 <a
                   key={platform}
@@ -610,9 +610,9 @@ export default function LandingPage() {
 
             <div className="flex gap-4">
               {[
-                { platform: 'facebook', url: 'https://www.facebook.com/people/Nibras-E-learning/pfbid02niQ6wAxeC5pAWCGov4tLurb4EPyC6vXuREyDgkkyavFW7QvfjNoQZ6d8ew5pJzzvl/?__tn__=-UC*F' },
+                { platform: 'facebook', url: 'https://www.facebook.com/people/Nibras-e-learning-platform/61591262143185/' },
                 { platform: 'instagram', url: 'https://www.instagram.com/nibras.e.learning' },
-                { platform: 'linkedin', url: 'https://www.linkedin.com/company/nibras-e-learning-platform/' },
+                { platform: 'linkedin', url: 'https://www.linkedin.com/company/nibras-e-learning/' },
               ].map(({ platform, url }) => (
                 <a
                   key={platform}
@@ -635,7 +635,7 @@ export default function LandingPage() {
               ))}
             </div>
 
-            <div className="text-center md:text-left">
+            <div className="text-center md:text-right">
               <div className="flex flex-col gap-2 mb-3">
                 <span className="text-gray-500 text-sm font-bold border-b border-gray-200 pb-2 mb-1 inline-block">شركاء النجاح:</span>
 

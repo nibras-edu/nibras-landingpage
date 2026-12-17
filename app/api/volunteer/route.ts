@@ -24,16 +24,12 @@ export async function POST(req: NextRequest) {
 
         const spreadsheetId = process.env.GOOGLE_SHEETS_SPREADSHEET_ID;
         const clientEmail = process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL;
-        const privateKey = process.env.GOOGLE_PRIVATE_KEY;
+        const privateKey = process.env.GOOGLE_PRIVATE_KEY?.replace(/\\n/g, '\n');
 
         if (!spreadsheetId || !clientEmail || !privateKey) {
             console.error('Missing Google Sheets environment variables');
             return Response.json({ error: 'Server misconfiguration' }, { status: 500 });
         }
-
-        // Debug: verify the spreadsheet ID being used
-        console.log('Using spreadsheet ID:', spreadsheetId.slice(0, 6) + '...' + spreadsheetId.slice(-6));
-        console.log('Service account:', clientEmail);
 
         const auth = new google.auth.GoogleAuth({
             credentials: {
@@ -67,6 +63,6 @@ export async function POST(req: NextRequest) {
     } catch (err: unknown) {
         const message = err instanceof Error ? err.message : String(err);
         console.error('Volunteer API error:', message);
-        return Response.json({ error: 'Internal server error', detail: message }, { status: 500 });
+        return Response.json({ error: 'Internal server error' }, { status: 500 });
     }
 }
